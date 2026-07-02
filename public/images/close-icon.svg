@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <g id="Group_74" data-name="Group 74" transform="translate(-207 -1207)">
+    <circle id="Ellipse_1" data-name="Ellipse 1" cx="10" cy="10" r="10" transform="translate(207 1207)" fill="#09395b"/>
+    <path id="xmark-light" d="M41.4,106.1a.5.5,0,1,0,.707-.707l-4.147-4.147L42.1,97.1A.5.5,0,1,0,41.4,96.4l-4.147,4.147L33.1,96.4a.5.5,0,0,0-.707.707l4.147,4.147L32.4,105.4a.5.5,0,0,0,.707.707l4.147-4.147Z" transform="translate(318.25 1179.75) rotate(90)" fill="#fff"/>
+  </g>
+</svg>
