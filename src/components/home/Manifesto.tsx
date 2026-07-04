@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 
@@ -19,7 +19,7 @@ export function Manifesto() {
     <section ref={ref} className="relative bg-ink-950 py-28 sm:py-40">
       <div className="container-fq">
         <span className="eyebrow mb-8 inline-flex">
-          <span className="h-px w-8 bg-sky-400/70" />
+          <span className="h-px w-8 bg-accent-400/70" />
           Since 2001
         </span>
         <p className="display-title max-w-5xl text-3xl leading-[1.15] sm:text-5xl lg:text-[3.75rem]">
@@ -45,7 +45,7 @@ function Word({
   range,
   word,
 }: {
-  progress: import('framer-motion').MotionValue<number>
+  progress: import('motion/react').MotionValue<number>
   range: [number, number]
   word: string
 }) {
@@ -54,7 +54,7 @@ function Word({
   return (
     <motion.span
       style={{ opacity }}
-      className={`mr-[0.28em] inline-block ${highlight ? 'text-gradient-sky' : 'text-white'}`}
+      className={`mr-[0.28em] inline-block ${highlight ? 'text-gradient-accent' : 'text-white'}`}
     >
       {word}
     </motion.span>

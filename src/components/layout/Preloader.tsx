@@ -74,7 +74,7 @@ export function Preloader() {
         </div>
 
         <div className="mt-10 h-px w-56 overflow-hidden bg-white/10">
-          <div className="pre-bar-fill h-full w-full origin-left scale-x-0 bg-gradient-to-r from-sky-400 to-signal-400" />
+          <div className="pre-bar-fill h-full w-full origin-left scale-x-0 bg-gradient-to-r from-accent-400 to-signal-400" />
         </div>
         <div className="mt-4 flex w-56 items-center justify-between font-mono text-[0.65rem] uppercase tracking-[0.3em] text-ink-300/70">
           <span>Loading</span>

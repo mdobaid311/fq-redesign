@@ -24,7 +24,7 @@ export default defineConfig({
       'react-dom',
       'react-dom/client',
       'react-router-dom',
-      'framer-motion',
+      'motion/react',
       'lucide-react',
       'lenis',
       'gsap',
@@ -46,7 +46,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           react: ['react', 'react-dom', 'react-router-dom'],
-          motion: ['framer-motion'],
+          motion: ['motion/react'],
           gsap: ['gsap', 'lenis'],
         },
       },

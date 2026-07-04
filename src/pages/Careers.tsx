@@ -1,5 +1,5 @@
 import { ArrowUpRight, Rocket, HeartHandshake, GraduationCap, Globe2 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { PageHero } from '@/components/layout/PageHero'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { CTASection } from '@/components/ui/CTASection'
@@ -27,7 +27,7 @@ export default function Careers() {
         eyebrow="Careers"
         title={
           <>
-            Join a leading force in <span className="text-gradient-sky">transport innovation.</span>
+            Join a leading force in <span className="text-gradient-accent">transport innovation.</span>
           </>
         }
         intro="At Freightquip, we design and deliver advanced freight-handling solutions across the Air, Rail and Port sectors — helping shape the future of sustainable and efficient logistics."
@@ -41,7 +41,7 @@ export default function Careers() {
             eyebrow="Working with us"
             title={
               <>
-                Grow with a company that&apos;s <span className="text-gradient-sky">moving the world forward.</span>
+                Grow with a company that&apos;s <span className="text-gradient-accent">moving the world forward.</span>
               </>
             }
           />
@@ -65,7 +65,7 @@ export default function Careers() {
           <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <motion.div key={v.title} variants={revealItem} className="card-glass p-8">
-                <div className="grid h-13 w-13 place-items-center rounded-2xl border border-sky-400/30 bg-sky-400/10 p-3 text-sky-300">
+                <div className="grid h-13 w-13 place-items-center rounded-2xl border border-accent-400/30 bg-accent-400/10 p-3 text-accent-300">
                   <v.icon className="h-6 w-6" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-white">{v.title}</h3>
@@ -88,7 +88,7 @@ export default function Careers() {
                   className="group flex flex-col gap-3 py-6 transition-colors hover:bg-white/[0.02] sm:flex-row sm:items-center sm:justify-between sm:px-4"
                 >
                   <div>
-                    <h3 className="font-display text-xl font-semibold text-white group-hover:text-sky-300">
+                    <h3 className="font-display text-xl font-semibold text-white group-hover:text-accent-300">
                       {r.title}
                     </h3>
                     <p className="mt-1 text-sm text-ink-200/60">
@@ -99,7 +99,7 @@ export default function Careers() {
                     <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-ink-100/80">
                       {r.division}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-sm font-medium text-sky-300">
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-accent-300">
                       Apply <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>
@@ -109,7 +109,7 @@ export default function Careers() {
           </div>
           <p className="mt-8 text-sm text-ink-200/60">
             Don&apos;t see the right role? Send your CV to{' '}
-            <a href="mailto:enquiries@freightquip.com" className="text-sky-300 link-underline">
+            <a href="mailto:enquiries@freightquip.com" className="text-accent-300 link-underline">
               enquiries@freightquip.com
             </a>{' '}
             — we&apos;re always keen to meet great people.

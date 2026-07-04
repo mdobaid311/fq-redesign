@@ -20,7 +20,7 @@ export function SupplierNetwork() {
               <>
                 Global manufacturers,
                 <br />
-                <span className="text-gradient-sky">world-class solutions.</span>
+                <span className="text-gradient-accent">world-class solutions.</span>
               </>
             }
           />
@@ -58,7 +58,7 @@ export function SupplierNetwork() {
 
 function LogoChip({ src, name }: { src: string; name: string }) {
   return (
-    <div className="mx-3 flex h-24 w-52 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/90 px-8 transition-colors duration-500 hover:border-sky-400/50">
+    <div className="mx-3 flex h-24 w-52 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/90 px-8 transition-colors duration-500 hover:border-accent-400/50">
       <img src={src} alt={name} className="max-h-12 w-auto max-w-[9rem] object-contain" loading="lazy" />
     </div>
   )

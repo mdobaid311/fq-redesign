@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { news } from '@/data/content'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { RevealGroup, revealItem } from '@/components/ui/Reveal'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 
 export function News() {
   return (
@@ -31,7 +31,7 @@ export function News() {
             <motion.article key={n.title} variants={revealItem}>
               <Link
                 to="/blog"
-                className="group block overflow-hidden rounded-3xl border border-white/10 bg-ink-900 transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/40"
+                className="group block overflow-hidden rounded-3xl border border-white/10 bg-ink-900 transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/40"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
@@ -41,7 +41,7 @@ export function News() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-900/80 to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-medium text-sky-300 backdrop-blur">
+                  <span className="absolute left-4 top-4 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-medium text-accent-300 backdrop-blur">
                     {n.category}
                   </span>
                 </div>
@@ -52,7 +52,7 @@ export function News() {
                   <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-white">
                     {n.title}
                   </h3>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-sky-300">
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent-300">
                     Read more <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>

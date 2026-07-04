@@ -34,6 +34,21 @@ export default {
           900: '#17415c',
           950: '#0d2a3d',
         },
+        // Industrial safety yellow — the heavy-equipment accent
+        accent: {
+          DEFAULT: '#ffc400',
+          50: '#fffbea',
+          100: '#fff3c4',
+          200: '#ffe58a',
+          300: '#ffd54f',
+          400: '#ffc400',
+          500: '#f0a800',
+          600: '#cc8a00',
+          700: '#a36b00',
+          800: '#7a4f05',
+          900: '#5c3c08',
+          950: '#3d2705',
+        },
         // Signal green (logo swoosh)
         signal: {
           DEFAULT: '#39b54a',
@@ -52,7 +67,7 @@ export default {
       },
       fontFamily: {
         sans: ['Aptos', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['Sora', 'Aptos', 'system-ui', 'sans-serif'],
+        display: ['"Barlow Condensed"', 'Sora', 'Aptos', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         '10xl': '9rem',

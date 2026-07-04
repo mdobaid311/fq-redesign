@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import type { Sector } from '@/data/sectors'
 import { partners } from '@/data/partners'
 import { PageHero } from '@/components/layout/PageHero'
@@ -41,7 +41,7 @@ export function SectorPage({ sector }: { sector: Sector }) {
             eyebrow="Product categories"
             title={
               <>
-                Everything for the <span className="text-gradient-sky">{sector.name.toLowerCase()}</span> operation.
+                Everything for the <span className="text-gradient-accent">{sector.name.toLowerCase()}</span> operation.
               </>
             }
           />
@@ -50,7 +50,7 @@ export function SectorPage({ sector }: { sector: Sector }) {
               <motion.div
                 key={c.title}
                 variants={revealItem}
-                className="card-glass group relative overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/40"
+                className="card-glass group relative overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/40"
               >
                 <span
                   className="font-display text-4xl font-bold"
@@ -84,7 +84,7 @@ export function SectorPage({ sector }: { sector: Sector }) {
             {sector.products.map((p) => (
               <motion.div key={p.name} variants={revealItem} className="h-full">
                 <TiltCard intensity={7} className="group h-full rounded-3xl">
-                  <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900 transition-colors duration-500 hover:border-sky-400/40">
+                  <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900 transition-colors duration-500 hover:border-accent-400/40">
                     <div className="relative aspect-[4/3] overflow-hidden bg-white">
                       <img
                         src={p.image}
@@ -98,7 +98,7 @@ export function SectorPage({ sector }: { sector: Sector }) {
                       <p className="mt-2 text-sm leading-relaxed text-ink-200/70">{p.blurb}</p>
                       <Link
                         to="/contact"
-                        className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-sky-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       >
                         Enquire <ArrowUpRight className="h-4 w-4" />
                       </Link>

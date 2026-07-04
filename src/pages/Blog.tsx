@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { PageHero } from '@/components/layout/PageHero'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { CTASection } from '@/components/ui/CTASection'
@@ -37,7 +37,7 @@ export default function Blog() {
         eyebrow="Blog"
         title={
           <>
-            Insights from the <span className="text-gradient-sky">freight frontline.</span>
+            Insights from the <span className="text-gradient-accent">freight frontline.</span>
           </>
         }
         intro="Stay up to date with the latest from Freightquip — from industry insights to real-world success stories driving smarter operations at every level."
@@ -61,7 +61,7 @@ export default function Blog() {
                 alt={feature.title}
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <span className="absolute left-5 top-5 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-medium text-sky-300 backdrop-blur">
+              <span className="absolute left-5 top-5 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-medium text-accent-300 backdrop-blur">
                 Featured · {feature.category}
               </span>
             </div>
@@ -75,7 +75,7 @@ export default function Blog() {
                 improvements in safety, efficiency and sustainability for operators across
                 Australasia.
               </p>
-              <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-sky-300">
+              <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent-300">
                 Read article <ArrowUpRight className="h-4 w-4" />
               </span>
             </div>
@@ -92,7 +92,7 @@ export default function Blog() {
               <motion.article key={p.title} variants={revealItem}>
                 <a
                   href="#"
-                  className="group block overflow-hidden rounded-3xl border border-white/10 bg-ink-900 transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/40"
+                  className="group block overflow-hidden rounded-3xl border border-white/10 bg-ink-900 transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/40"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img
@@ -101,7 +101,7 @@ export default function Blog() {
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-medium text-sky-300 backdrop-blur">
+                    <span className="absolute left-4 top-4 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-medium text-accent-300 backdrop-blur">
                       {p.category}
                     </span>
                   </div>
@@ -110,7 +110,7 @@ export default function Blog() {
                     <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-white">
                       {p.title}
                     </h3>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-sky-300">
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent-300">
                       Read more <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>

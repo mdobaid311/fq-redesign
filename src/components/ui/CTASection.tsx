@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Phone } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { site } from '@/data/site'
 import { Reveal } from './Reveal'
 import { Magnetic } from './Magnetic'
@@ -19,7 +19,7 @@ export function CTASection({
           {/* Decorative */}
           <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" />
           <motion.div
-            className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-sky-400/20 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-accent-400/20 blur-3xl"
             animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -31,7 +31,7 @@ export function CTASection({
           <div className="relative max-w-3xl">
             <Reveal>
               <span className="eyebrow">
-                <span className="h-px w-8 bg-sky-400/70" />
+                <span className="h-px w-8 bg-accent-400/70" />
                 Let&apos;s talk
               </span>
             </Reveal>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Routes, Route } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { Layout } from '@/components/layout/Layout'
 import Home from '@/pages/Home'
 import About from '@/pages/About'

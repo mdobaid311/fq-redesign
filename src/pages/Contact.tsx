@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Phone, Mail, MapPin, Linkedin, Check, ArrowUpRight } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { PageHero } from '@/components/layout/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { site } from '@/data/site'
@@ -20,7 +20,7 @@ export default function Contact() {
         eyebrow="Contact"
         title={
           <>
-            Let&apos;s keep your <span className="text-gradient-sky">operation moving.</span>
+            Let&apos;s keep your <span className="text-gradient-accent">operation moving.</span>
           </>
         }
         intro="Reliable equipment. Proven support. Reach out to our Australian-based team and we'll help you find the right solution."
@@ -33,7 +33,7 @@ export default function Contact() {
           <div className="lg:col-span-2">
             <Reveal>
               <span className="eyebrow">
-                <span className="h-px w-8 bg-sky-400/70" />
+                <span className="h-px w-8 bg-accent-400/70" />
                 Get in touch
               </span>
               <h2 className="display-title mt-5 text-3xl text-white sm:text-4xl">
@@ -117,8 +117,8 @@ export default function Contact() {
                           onClick={() => setSector(s)}
                           className={`rounded-full border px-4 py-2 text-sm transition-all ${
                             sector === s
-                              ? 'border-sky-400 bg-sky-400 text-ink-950'
-                              : 'border-white/15 text-ink-100/80 hover:border-sky-400/60'
+                              ? 'border-accent-400 bg-accent-400 text-ink-950'
+                              : 'border-white/15 text-ink-100/80 hover:border-accent-400/60'
                           }`}
                         >
                           {s}
@@ -136,7 +136,7 @@ export default function Contact() {
                       name="message"
                       rows={4}
                       required
-                      className="w-full resize-none rounded-2xl border border-white/10 bg-ink-950/60 px-4 py-3 text-white placeholder-ink-300/40 outline-none transition-colors focus:border-sky-400"
+                      className="w-full resize-none rounded-2xl border border-white/10 bg-ink-950/60 px-4 py-3 text-white placeholder-ink-300/40 outline-none transition-colors focus:border-accent-400"
                       placeholder="Tell us about your equipment needs…"
                     />
                   </div>
@@ -188,8 +188,8 @@ function InfoCard({
   external?: boolean
 }) {
   const inner = (
-    <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors duration-300 hover:border-sky-400/40">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-400/10 text-sky-300">
+    <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors duration-300 hover:border-accent-400/40">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-400/10 text-accent-300">
         <Icon className="h-5 w-5" />
       </span>
       <span>
@@ -233,7 +233,7 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className="w-full rounded-2xl border border-white/10 bg-ink-950/60 px-4 py-3 text-white placeholder-ink-300/40 outline-none transition-colors focus:border-sky-400"
+        className="w-full rounded-2xl border border-white/10 bg-ink-950/60 px-4 py-3 text-white placeholder-ink-300/40 outline-none transition-colors focus:border-accent-400"
       />
     </div>
   )

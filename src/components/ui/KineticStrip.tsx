@@ -59,7 +59,7 @@ export function KineticStrip({
           <span
             key={i}
             className="font-display text-[13vw] font-bold uppercase leading-none tracking-tight text-transparent lg:text-[9vw]"
-            style={{ WebkitTextStroke: '1.5px rgba(39,170,225,0.35)' }}
+            style={{ WebkitTextStroke: '1.5px rgba(255,196,0,0.35)' }}
           >
             {text}&nbsp;{text}&nbsp;
           </span>

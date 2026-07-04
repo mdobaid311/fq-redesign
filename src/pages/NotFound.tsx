@@ -7,10 +7,10 @@ export default function NotFound() {
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-30" />
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #27aae1, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, #ffc400, transparent 70%)' }}
       />
       <div className="relative">
-        <p className="font-display text-[8rem] font-bold leading-none text-gradient-sky sm:text-[12rem]">
+        <p className="font-display text-[8rem] font-bold leading-none text-gradient-accent sm:text-[12rem]">
           404
         </p>
         <h1 className="mt-4 font-display text-2xl font-semibold text-white sm:text-3xl">

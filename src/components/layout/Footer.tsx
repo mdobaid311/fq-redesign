@@ -10,7 +10,7 @@ export function Footer() {
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" />
       <div
         className="pointer-events-none absolute -bottom-40 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #27aae1 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, #ffc400 0%, transparent 70%)' }}
       />
 
       <div className="container-fq relative py-16 sm:py-20">
@@ -19,7 +19,7 @@ export function Footer() {
           <h2 className="display-title max-w-2xl text-4xl text-white sm:text-5xl lg:text-6xl">
             Reliable equipment.
             <br />
-            <span className="text-gradient-sky">Proven support.</span>
+            <span className="text-gradient-accent">Proven support.</span>
           </h2>
           <Link to="/contact" className="btn-primary text-base">
             Get in touch today
@@ -52,7 +52,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">
+            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-300">
               Explore
             </h3>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
@@ -70,7 +70,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-5">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">
+            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-300">
               Contact
             </h3>
             <ul className="mt-5 space-y-4 text-sm">
@@ -79,7 +79,7 @@ export function Footer() {
                   href={site.contact.phoneHref}
                   className="flex items-center gap-3 text-ink-100/80 hover:text-white"
                 >
-                  <Phone className="h-4 w-4 text-sky-400" />
+                  <Phone className="h-4 w-4 text-accent-400" />
                   {site.contact.phone}
                 </a>
               </li>
@@ -89,7 +89,7 @@ export function Footer() {
                     href={`mailto:${e.value}`}
                     className="flex items-center gap-3 text-ink-100/80 hover:text-white"
                   >
-                    <Mail className="h-4 w-4 text-sky-400" />
+                    <Mail className="h-4 w-4 text-accent-400" />
                     <span>
                       {e.value}
                       <span className="ml-2 text-xs text-ink-300/60">{e.label}</span>
@@ -98,7 +98,7 @@ export function Footer() {
                 </li>
               ))}
               <li className="flex items-start gap-3 text-ink-100/80">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
                 <address className="not-italic leading-relaxed">
                   {site.contact.address.lines.join(', ')}
                 </address>
@@ -109,7 +109,7 @@ export function Footer() {
               href={site.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-sky-400 hover:text-sky-300"
+              className="mt-6 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-accent-400 hover:text-accent-300"
               aria-label="Freightquip on LinkedIn"
             >
               <Linkedin className="h-5 w-5" />

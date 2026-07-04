@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { stats, differentiators } from '@/data/content'
 import { Counter } from '@/components/ui/Counter'
 import { Reveal, RevealGroup, revealItem } from '@/components/ui/Reveal'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 
 export function Stats() {
   return (
@@ -23,7 +23,7 @@ export function Stats() {
           <div>
             <Reveal>
               <span className="eyebrow">
-                <span className="h-px w-8 bg-sky-400/70" />
+                <span className="h-px w-8 bg-accent-400/70" />
                 What makes us different
               </span>
             </Reveal>
@@ -44,7 +44,7 @@ export function Stats() {
             <div className="mt-10 space-y-6">
               {differentiators.map((d, i) => (
                 <Reveal key={d.title} delay={0.1 + i * 0.08}>
-                  <div className="border-l-2 border-sky-400/50 pl-5">
+                  <div className="border-l-2 border-accent-400/50 pl-5">
                     <h3 className="font-display text-lg font-semibold text-white">
                       {d.title}
                     </h3>
@@ -67,9 +67,9 @@ export function Stats() {
               <motion.div
                 key={s.label}
                 variants={revealItem}
-                className="card-glass group relative flex flex-col justify-between overflow-hidden p-7 transition-colors duration-500 hover:border-sky-400/40"
+                className="card-glass group relative flex flex-col justify-between overflow-hidden p-7 transition-colors duration-500 hover:border-accent-400/40"
               >
-                <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-sky-400/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent-400/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
                 <Counter
                   value={s.value}
                   suffix={s.suffix}

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, PackageSearch, Timer, ShieldCheck, Wrench } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { PageHero } from '@/components/layout/PageHero'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { CTASection } from '@/components/ui/CTASection'
@@ -26,7 +26,7 @@ export default function SpareParts() {
         eyebrow="Spare Parts"
         title={
           <>
-            Keep it running with <span className="text-gradient-sky">genuine parts.</span>
+            Keep it running with <span className="text-gradient-accent">genuine parts.</span>
           </>
         }
         intro="Air, Rail & Port equipment spare parts — genuine, traceable and backed by expert support to reduce downtime and extend equipment life."
@@ -50,7 +50,7 @@ export default function SpareParts() {
           <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((b) => (
               <motion.div key={b.title} variants={revealItem} className="card-glass p-8">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-accent-400/30 bg-accent-400/10 text-accent-300">
                   <b.icon className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-white">{b.title}</h3>

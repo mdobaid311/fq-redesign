@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence } from 'motion/react'
 import { PageHero } from '@/components/layout/PageHero'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { CTASection } from '@/components/ui/CTASection'
@@ -25,7 +25,7 @@ export default function OEMPartners() {
         eyebrow="OEM Partners"
         title={
           <>
-            Our global <span className="text-gradient-sky">supplier network.</span>
+            Our global <span className="text-gradient-accent">supplier network.</span>
           </>
         }
         intro="Freightquip partners with a global network of leading manufacturers to bring world-class solutions to the Air, Rail and Port industries. Backed by trusted expertise and proven performance, our supplier relationships ensure quality you can rely on."
@@ -47,8 +47,8 @@ export default function OEMPartners() {
                   onClick={() => setFilter(f.key)}
                   className={`rounded-full border px-5 py-2 text-sm font-medium transition-all duration-300 ${
                     filter === f.key
-                      ? 'border-sky-400 bg-sky-400 text-ink-950'
-                      : 'border-white/15 text-ink-100/80 hover:border-sky-400/60 hover:text-white'
+                      ? 'border-accent-400 bg-accent-400 text-ink-950'
+                      : 'border-white/15 text-ink-100/80 hover:border-accent-400/60 hover:text-white'
                   }`}
                 >
                   {f.label}
@@ -67,7 +67,7 @@ export default function OEMPartners() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="group flex h-32 flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/90 px-6 transition-colors duration-500 hover:border-sky-400/50"
+                  className="group flex h-32 flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/90 px-6 transition-colors duration-500 hover:border-accent-400/50"
                 >
                   <img
                     src={p.logo}

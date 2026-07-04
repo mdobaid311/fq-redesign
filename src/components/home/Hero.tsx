@@ -1,27 +1,60 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Plane, Train, Ship, ArrowUpRight, ArrowDown } from 'lucide-react'
-import { gsap, SplitText } from '@/lib/gsap'
-import { prefersReducedMotion } from '@/lib/utils'
-import { useScramble } from '@/hooks/useScramble'
-import { Magnetic } from '@/components/ui/Magnetic'
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
+import { ArrowUpRight, Container, Plane, TrainFront, type LucideIcon } from 'lucide-react'
+import { cn, prefersReducedMotion } from '@/lib/utils'
 
-const HeroCanvas = lazy(() => import('@/components/three/HeroCanvas'))
+const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
-const sectorChips = [
-  { name: 'Air', Icon: Plane, coord: '−37.66°  144.84°' },
-  { name: 'Rail', Icon: Train, coord: 'NETWORK · AU/NZ' },
-  { name: 'Port', Icon: Ship, coord: 'TERMINAL · LIVE' },
+const HEADLINE: { text: string; from: number; accent?: boolean }[] = [
+  { text: 'Unstoppable', from: -90 },
+  { text: 'Equipment.', from: 90 },
+  { text: 'Unrivalled Performance.', from: -90, accent: true },
+]
+
+const SUB_WORDS: { w: string; strong?: boolean }[] = [
+  { w: 'Specialist' },
+  { w: 'freight-handling' },
+  { w: 'equipment' },
+  { w: 'and' },
+  { w: 'lifecycle' },
+  { w: 'support' },
+  { w: 'for' },
+  { w: 'the' },
+  { w: 'Air,', strong: true },
+  { w: 'Rail', strong: true },
+  { w: 'and' },
+  { w: 'Port', strong: true },
+  { w: 'sectors' },
+  { w: '—' },
+  { w: 'global' },
+  { w: 'innovation,' },
+  { w: 'supported' },
+  { w: 'locally' },
+  { w: 'across' },
+  { w: 'Australia', strong: true },
+  { w: '&', strong: true },
+  { w: 'New', strong: true },
+  { w: 'Zealand.', strong: true },
+]
+
+const SECTOR_CARDS: { label: string; caption: string; Icon: LucideIcon; to: string }[] = [
+  { label: 'Air', caption: 'Ground Support Equipment', Icon: Plane, to: '/air' },
+  { label: 'Rail', caption: 'Depot & Shunting', Icon: TrainFront, to: '/rail' },
+  { label: 'Port', caption: 'Terminal Handling', Icon: Container, to: '/port' },
 ]
 
 export function Hero() {
   const root = useRef<HTMLElement>(null)
-  const headline = useRef<HTMLHeadingElement>(null)
-  const [ready, setReady] = useState(false)
+  const [reduce] = useState(() => prefersReducedMotion())
+  const [videoReady, setVideoReady] = useState(false)
+  const [videoPlaying, setVideoPlaying] = useState(false)
+  const [videoFailed, setVideoFailed] = useState(false)
+  const [introDone, setIntroDone] = useState(false)
 
   // Wait for the intro/preloader to finish before the entrance plays.
   useEffect(() => {
-    const done = () => setReady(true)
+    const done = () => setIntroDone(true)
     window.addEventListener('fq:intro-done', done)
     const fallback = window.setTimeout(done, 2600)
     return () => {
@@ -30,166 +63,495 @@ export function Hero() {
     }
   }, [])
 
-  // Entrance + scroll parallax. Runs once after `ready`; SplitText is applied here
-  // (after the ready re-render) and the Hero never re-renders again, so React and
-  // GSAP never fight over the split DOM.
+  // Never hold the page hostage to the video — flip ready after a grace period.
   useEffect(() => {
-    if (!ready || !root.current) return
-    if (prefersReducedMotion()) {
-      gsap.set('.hero-anim, .hero-eyebrow, .hero-sub, .hero-cta', { opacity: 1, y: 0 })
-      gsap.set(headline.current, { opacity: 1 })
-      return
-    }
+    const t = window.setTimeout(() => setVideoReady(true), 1200)
+    return () => clearTimeout(t)
+  }, [])
 
-    const ctx = gsap.context(() => {
-      const split = new SplitText(headline.current, { type: 'chars,words', charsClass: 'split-char' })
-      gsap.set(headline.current, { opacity: 1 })
+  // Gentle scroll parallax on the whole composition.
+  const { scrollY } = useScroll()
+  const contentY = useTransform(scrollY, [0, 900], [0, -110])
+  const contentOpacity = useTransform(scrollY, [0, 700], [1, 0])
+  const bgY = useTransform(scrollY, [0, 900], [0, 90])
 
-      // fromTo with explicit end values — .from() can capture a stale "end"
-      // when Tailwind transition-* classes are mid-flight on the same elements.
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
-      tl.fromTo('.hero-brackets', { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 1 })
-        .fromTo('.hero-eyebrow', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.6')
-        .from(split.chars, { yPercent: 120, opacity: 0, rotateX: -90, stagger: 0.02, duration: 1 }, '-=0.4')
-        .fromTo('.hero-sub', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
-        .fromTo('.hero-cta', { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.7 }, '-=0.5')
-        .fromTo('.hero-chip', { opacity: 0, x: 24 }, { opacity: 1, x: 0, stagger: 0.08, duration: 0.6 }, '-=0.6')
-        .fromTo('.hero-cue', { opacity: 0 }, { opacity: 1, duration: 0.8 }, '-=0.3')
-
-      gsap.to('.hero-content', {
-        yPercent: -18,
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-      })
-      gsap.to('.hero-canvas', {
-        yPercent: 12,
-        scale: 1.08,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-      })
-    }, root)
-
-    return () => ctx.revert()
-  }, [ready])
+  const show = videoReady && introDone
+  const D = (n: number) => (reduce ? 0 : n)
 
   return (
-    <section ref={root} className="relative h-[100svh] min-h-[720px] overflow-hidden bg-ink-950">
-      {/* Fallback aurora + WebGL */}
-      <div className="hero-canvas absolute inset-0">
-        <div className="aurora absolute inset-0 opacity-70" />
-        <Suspense fallback={null}>
-          <HeroCanvas />
-        </Suspense>
-      </div>
+    <section
+      ref={root}
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink-950"
+    >
+      {/* ————— Background: industrial video + engineered fallback ————— */}
+      <motion.div className="absolute inset-0 z-0" style={reduce ? undefined : { y: bgY }}>
+        {/* Cinematic still fallback (also the frame under the video while it buffers) */}
+        <motion.img
+          src="/images/Air-Equipment-Background-Image.png"
+          alt=""
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover opacity-40 [filter:saturate(0.35)_contrast(1.08)]"
+          initial={{ scale: 1.06 }}
+          animate={reduce ? { scale: 1.06 } : { scale: [1.06, 1.14] }}
+          transition={{ duration: 22, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }}
+        />
 
-      {/* Overlays */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-ink-950/20" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/80 via-transparent to-ink-950/50" />
-      <div className="pointer-events-none absolute inset-0 grid-lines opacity-[0.35]" />
-
-      <HudBrackets />
-      <StatusLine />
-
-      {/* Content */}
-      <div className="hero-content container-fq relative flex h-full flex-col justify-center pb-14 pt-28 sm:pb-0">
-        <div className="max-w-4xl">
-          <span className="hero-eyebrow eyebrow">
-            <span className="h-px w-8 bg-sky-400/70" />
-            Freight handling equipment · Since 2001
-          </span>
-
-          <h1
-            ref={headline}
-            className="display-title mt-5 text-[clamp(2.25rem,8.5vw,7.5rem)] text-white opacity-0 drop-glow sm:mt-6"
-            style={{ perspective: 800 }}
+        {!videoFailed && (
+          <video
+            className={cn(
+              'absolute inset-0 h-full w-full object-cover transition-opacity duration-1000',
+              videoPlaying ? 'opacity-50' : 'opacity-0',
+            )}
+            autoPlay
+            muted
+            loop
+            playsInline
+            onCanPlay={() => {
+              setVideoReady(true)
+              setVideoPlaying(true)
+            }}
+            onError={() => {
+              setVideoFailed(true)
+              setVideoReady(true)
+            }}
           >
-            Unstoppable Equipment.
-            <br />
-            <span className="text-sky-300 glow-sky">Unrivalled Performance.</span>
-          </h1>
+            <source src="/videos/hero.mp4" type="video/mp4" />
+          </video>
+        )}
 
-          <p className="hero-sub mt-6 max-w-md text-base leading-relaxed text-ink-100/80 sm:mt-8 sm:max-w-xl sm:text-lg">
-            Specialist equipment and lifecycle support for the{' '}
-            <span className="font-semibold text-white">Air, Rail &amp; Port</span> sectors across
-            Australia &amp; New Zealand — engineered to keep your operation moving.
-          </p>
+        {/* Atmosphere + engineering texture */}
+        <div className="aurora absolute inset-0 opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/55 to-ink-950/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-950/30 to-ink-950/60" />
+        <div className="grid-lines absolute inset-0 opacity-40" />
+        <div className="noise absolute inset-0 opacity-[0.05]" />
+        {/* Yellow work-light behind the headline */}
+        <div className="absolute -left-40 bottom-0 h-[34rem] w-[34rem] rounded-full bg-accent-400/[0.07] blur-[120px]" />
+      </motion.div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10">
-            <Magnetic strength={0.25} className="inline-block">
-              <Link to="/contact" className="hero-cta btn-ember text-base">
-                Request a Quote
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </Magnetic>
-            <Magnetic strength={0.25} className="inline-block">
-              <Link to="/about" className="hero-cta btn-ghost text-base">
-                Discover Freightquip
-              </Link>
-            </Magnetic>
-          </div>
-        </div>
+      {/* ————— Foreground content — gated on video readiness ————— */}
+      <AnimatePresence>
+        {show && (
+          <motion.div
+            key="hero-content"
+            className="relative z-10 flex flex-1 flex-col"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <CornerBrackets />
 
-        <SectorChips />
-      </div>
+            <motion.div
+              className="container-fq flex flex-1 flex-col justify-center pb-10 pt-28 lg:pt-32"
+              style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
+            >
+              <div className="grid flex-1 items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-8">
+                {/* ——— Left: messaging ——— */}
+                <div>
+                  <motion.span
+                    className="eyebrow"
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: D(0.8), ease: EXPO_OUT, delay: D(0.05) }}
+                  >
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-400" />
+                    <span className="h-px w-8 bg-accent-400/70" />
+                    Est. 2001 · Westmeadows, Victoria
+                  </motion.span>
 
-      {/* Scroll cue */}
-      <div className="hero-cue absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.65rem] uppercase tracking-[0.3em] text-ink-200/60 sm:flex">
-        <ArrowDown className="h-4 w-4 animate-bounce" />
-        Scroll to explore
-      </div>
+                  <h1 className="mt-6 font-display font-extrabold uppercase leading-[0.9]">
+                    {HEADLINE.map((line, i) => (
+                      <span key={line.text} className="block overflow-hidden pb-[0.06em]">
+                        <motion.span
+                          className={cn(
+                            'block will-change-transform',
+                            line.accent
+                              ? 'text-accent-400 glow-accent text-[clamp(1.9rem,4.1vw,4rem)]'
+                              : 'text-white text-[clamp(3.4rem,8.4vw,8rem)]',
+                          )}
+                          initial={{ x: reduce ? 0 : line.from, opacity: 0 }}
+                          animate={{ x: 0, opacity: 1 }}
+                          transition={{ duration: D(1.1), ease: EXPO_OUT, delay: D(0.15 + i * 0.14) }}
+                        >
+                          {line.text}
+                        </motion.span>
+                      </span>
+                    ))}
+                  </h1>
+
+                  <p className="mt-7 max-w-xl text-base leading-relaxed sm:text-lg">
+                    {SUB_WORDS.map(({ w, strong }, i) => (
+                      <motion.span
+                        key={`${w}-${i}`}
+                        className={cn(
+                          'inline-block will-change-transform',
+                          strong ? 'font-semibold text-white' : 'text-ink-100/75',
+                        )}
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: D(0.7), ease: EXPO_OUT, delay: D(0.75 + i * 0.028) }}
+                      >
+                        {w}&nbsp;
+                      </motion.span>
+                    ))}
+                  </p>
+
+                  {/* Sector entry points */}
+                  <div className="mt-9 flex flex-wrap gap-x-7 gap-y-4">
+                    {SECTOR_CARDS.map(({ label, caption, Icon, to }, i) => (
+                      <motion.span
+                        key={label}
+                        className="inline-block"
+                        initial={{ opacity: 0, y: 24 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: D(0.9), ease: EXPO_OUT, delay: D(1.05 + i * 0.1) }}
+                      >
+                        <Link to={to} className="group flex items-center gap-3">
+                          <span className="relative grid h-[52px] w-[52px] place-items-center rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-sm transition-all duration-500 ease-power group-hover:-translate-y-0.5 group-hover:border-accent-400/70 group-hover:bg-accent-400/10 group-hover:shadow-[0_0_32px_-6px_rgba(255,196,0,0.45)]">
+                            <Icon className="h-5 w-5 text-ink-100/80 transition-colors duration-500 group-hover:text-accent-300" />
+                          </span>
+                          <span>
+                            <span className="block font-display text-lg font-bold uppercase tracking-wide text-white transition-colors duration-300 group-hover:text-accent-300">
+                              {label}
+                            </span>
+                            <span className="block text-[0.6rem] uppercase tracking-[0.16em] text-ink-300/80">
+                              {caption}
+                            </span>
+                          </span>
+                        </Link>
+                      </motion.span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* ——— Right: AU/NZ operations network ——— */}
+                <motion.div
+                  className="relative hidden lg:block"
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: D(1.2), ease: EXPO_OUT, delay: D(0.55) }}
+                >
+                  <SectorNetwork reduce={reduce} />
+                  <motion.p
+                    className="mx-auto mt-5 max-w-sm text-center text-sm leading-relaxed text-ink-200/70"
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: D(0.8), ease: EXPO_OUT, delay: D(1.5) }}
+                  >
+                    Delivering specialist equipment, trusted expertise and lifecycle support —
+                    from consultation through maintenance and parts.
+                  </motion.p>
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* ——— Bottom strip: positioning stat + CTA ——— */}
+            <motion.div
+              className="relative border-t border-white/10 bg-ink-950/40 backdrop-blur-md"
+              initial={{ opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: D(1), ease: EXPO_OUT, delay: D(1.2) }}
+            >
+              <div className="container-fq flex flex-col gap-6 py-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-10">
+                  <div className="flex items-center gap-4">
+                    <span className="font-display text-5xl font-extrabold leading-none text-accent-400 sm:text-6xl">
+                      03
+                    </span>
+                    <span>
+                      <span className="block font-display text-lg font-bold uppercase tracking-wide text-white">
+                        Core Industries
+                      </span>
+                      <span className="block text-[0.65rem] uppercase tracking-[0.28em] text-ink-300/80">
+                        Air&ensp;•&ensp;Rail&ensp;•&ensp;Port
+                      </span>
+                    </span>
+                  </div>
+
+                  <div className="hidden h-10 w-px bg-white/10 md:block" />
+
+                  <div className="hidden md:block">
+                    <span className="block font-display text-lg font-bold uppercase tracking-wide text-white">
+                      Since 2001
+                    </span>
+                    <span className="block text-[0.65rem] uppercase tracking-[0.28em] text-ink-300/80">
+                      ISO 14001 · ISO 45001 certified
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-8">
+                  <ScrollCue />
+                  <PillCTA />
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
 
-/* Isolated so its per-frame state updates never re-render the split <h1>. */
-function StatusLine() {
-  const { display } = useScramble('SYSTEMS ONLINE · FREIGHT NETWORK ACTIVE', { delay: 2400 })
-  return (
-    <div className="hero-brackets pointer-events-none absolute left-1/2 top-24 hidden -translate-x-1/2 items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.35em] text-sky-300/70 md:flex">
-      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-signal-400" />
-      {display}
-    </div>
-  )
-}
+/* ————————————————————————————————————————————————
+   Blueprint network — Australia & New Zealand with the
+   three operating sectors wired together.
+———————————————————————————————————————————————— */
 
-function SectorChips() {
-  const [active, setActive] = useState(0)
-  useEffect(() => {
-    const id = setInterval(() => setActive((i) => (i + 1) % sectorChips.length), 3200)
-    return () => clearInterval(id)
-  }, [])
+const NODES = [
+  { id: 'air', label: 'AIR', sub: 'GSE', x: 322, y: 205 },
+  { id: 'rail', label: 'RAIL', sub: 'NETWORK', x: 205, y: 185 },
+  { id: 'port', label: 'PORT', sub: 'TERMINALS', x: 82, y: 226 },
+  { id: 'nz', label: 'NZ', sub: 'SUPPORT', x: 470, y: 268 },
+] as const
 
+const ROUTES = [
+  'M 205 185 Q 264 178 322 205', // rail → air
+  'M 82 226 Q 140 190 205 185', // port → rail
+  'M 322 205 Q 398 218 470 268', // air → nz (Tasman arc)
+  'M 278 266 Q 240 232 205 185', // hq → rail
+]
+
+function SectorNetwork({ reduce }: { reduce: boolean }) {
+  const D = (n: number) => (reduce ? 0 : n)
   return (
-    <div className="hidden sm:absolute sm:bottom-12 sm:right-12 sm:flex sm:flex-col sm:items-end sm:gap-3">
-      {sectorChips.map((s, i) => (
-        <div
-          key={s.name}
-          className={`hero-chip flex items-center gap-3 rounded-xl border px-4 py-2.5 backdrop-blur-md transition-all duration-500 ${
-            i === active ? 'border-sky-400/60 bg-white/10' : 'border-white/10 bg-white/[0.02]'
-          }`}
+    <div className="relative rounded-2xl border border-white/10 bg-ink-900/30 backdrop-blur-sm">
+      {/* Frame chrome */}
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+        <span className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-ink-200/70">
+          FQ / Operations Network
+        </span>
+        <span className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.3em] text-accent-300/90">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-signal-400" />
+          AU · NZ
+        </span>
+      </div>
+
+      <svg viewBox="0 0 520 380" className="w-full" fill="none" aria-hidden>
+        <defs>
+          <pattern id="fq-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+            <path d="M 26 0 L 0 0 0 26" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+          </pattern>
+          <radialGradient id="fq-node-glow" r="50%">
+            <stop offset="0%" stopColor="rgba(255,196,0,0.35)" />
+            <stop offset="100%" stopColor="rgba(255,196,0,0)" />
+          </radialGradient>
+        </defs>
+
+        <rect width="520" height="380" fill="url(#fq-grid)" />
+
+        {/* Australia — blueprint silhouette */}
+        <motion.path
+          d="M 68 158 L 84 138 L 123 128 L 152 108 L 185 91 L 205 86 L 219 90 L 232 106 L 240 124 L 252 108 L 258 88 L 264 76 L 272 92 L 280 112 L 292 132 L 306 160 L 322 184 L 336 198 L 330 222 L 322 242 L 314 262 L 296 268 L 281 270 L 262 258 L 246 262 L 232 250 L 214 244 L 196 234 L 172 230 L 148 228 L 118 236 L 92 240 L 75 240 L 68 220 L 62 196 L 64 180 Z"
+          stroke="rgba(255,255,255,0.22)"
+          strokeWidth="1.2"
+          fill="rgba(255,255,255,0.02)"
+          initial={{ pathLength: reduce ? 1 : 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: D(2), ease: EXPO_OUT, delay: D(0.7) }}
+        />
+        {/* Tasmania */}
+        <path
+          d="M 288 288 L 300 286 L 302 300 L 292 306 Z"
+          stroke="rgba(255,255,255,0.18)"
+          strokeWidth="1.2"
+          fill="rgba(255,255,255,0.02)"
+        />
+        {/* New Zealand */}
+        <motion.path
+          d="M 470 240 L 484 250 L 496 262 L 488 278 L 476 288 L 470 270 L 464 254 Z M 468 292 L 456 306 L 440 320 L 428 332 L 436 336 L 452 326 L 466 312 L 474 298 Z"
+          stroke="rgba(255,255,255,0.2)"
+          strokeWidth="1.2"
+          fill="rgba(255,255,255,0.02)"
+          initial={{ pathLength: reduce ? 1 : 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: D(1.4), ease: EXPO_OUT, delay: D(1) }}
+        />
+
+        {/* Connection routes — drawn in, then a live dash-flow on top */}
+        {ROUTES.map((d, i) => (
+          <g key={d}>
+            <motion.path
+              d={d}
+              stroke="rgba(255,196,0,0.55)"
+              strokeWidth="1.4"
+              initial={{ pathLength: reduce ? 1 : 0, opacity: reduce ? 1 : 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: D(1.3), ease: EXPO_OUT, delay: D(1 + i * 0.18) }}
+            />
+            {!reduce && (
+              <motion.path
+                d={d}
+                className="route-flow"
+                stroke="rgba(255,225,120,0.9)"
+                strokeWidth="1.4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 2.2 + i * 0.18 }}
+              />
+            )}
+          </g>
+        ))}
+
+        {/* HQ — Westmeadows VIC */}
+        <motion.g
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: D(0.7), delay: D(1.7) }}
         >
-          <s.Icon className={`h-4 w-4 transition-colors ${i === active ? 'text-sky-300' : 'text-ink-300'}`} />
-          <div className="text-right">
-            <span className="block text-sm font-semibold text-white">{s.name}</span>
-            <span className="block font-mono text-[0.6rem] uppercase tracking-widest text-ink-300/70">
-              {s.coord}
-            </span>
-          </div>
-        </div>
-      ))}
+          <rect
+            x={274}
+            y={262}
+            width={8}
+            height={8}
+            transform="rotate(45 278 266)"
+            stroke="#ffc400"
+            strokeWidth="1.4"
+            fill="rgba(255,196,0,0.15)"
+          />
+          <line x1={286} y1={266} x2={318} y2={296} stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+          <text x={324} y={294} fill="rgba(255,255,255,0.85)" fontSize="10" fontFamily="ui-monospace, monospace" letterSpacing="2">
+            HQ · WESTMEADOWS
+          </text>
+          <text x={324} y={307} fill="rgba(255,255,255,0.4)" fontSize="8.5" fontFamily="ui-monospace, monospace" letterSpacing="1.5">
+            37.67°S — 144.88°E
+          </text>
+        </motion.g>
+
+        {/* Sector nodes */}
+        {NODES.map((n, i) => (
+          <motion.g
+            key={n.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: D(0.6), delay: D(1.25 + i * 0.15) }}
+          >
+            <circle cx={n.x} cy={n.y} r={16} fill="url(#fq-node-glow)" />
+            {!reduce && (
+              <motion.circle
+                cx={n.x}
+                cy={n.y}
+                fill="none"
+                stroke="rgba(255,196,0,0.5)"
+                strokeWidth="1"
+                initial={{ r: 5, opacity: 0.6 }}
+                animate={{ r: 17, opacity: 0 }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeOut', delay: i * 0.65 }}
+              />
+            )}
+            <circle cx={n.x} cy={n.y} r={4.5} fill="#ffc400" />
+            <circle cx={n.x} cy={n.y} r={8} stroke="rgba(255,196,0,0.4)" strokeWidth="1" fill="none" />
+            <text
+              x={n.x}
+              y={n.y - 16}
+              textAnchor="middle"
+              fill="rgba(255,255,255,0.92)"
+              fontSize="11"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              letterSpacing="2.5"
+            >
+              {n.label}
+            </text>
+            <text
+              x={n.x}
+              y={n.y + 24}
+              textAnchor="middle"
+              fill="rgba(255,255,255,0.38)"
+              fontSize="7.5"
+              fontFamily="ui-monospace, monospace"
+              letterSpacing="2"
+            >
+              {n.sub}
+            </text>
+          </motion.g>
+        ))}
+
+        {/* Crosshair ticks */}
+        <g stroke="rgba(255,255,255,0.18)" strokeWidth="1">
+          <path d="M 20 20 h 10 M 20 20 v 10" />
+          <path d="M 500 20 h -10 M 500 20 v 10" />
+          <path d="M 20 360 h 10 M 20 360 v -10" />
+          <path d="M 500 360 h -10 M 500 360 v -10" />
+        </g>
+      </svg>
+
+      <div className="flex items-center justify-between border-t border-white/10 px-5 py-2.5 font-mono text-[0.58rem] uppercase tracking-[0.25em] text-ink-300/60">
+        <span>Air / Rail / Ports &amp; Terminals</span>
+        <span>REF — FQ-2001-AU</span>
+      </div>
     </div>
   )
 }
 
-function HudBrackets() {
-  const base = 'hero-brackets pointer-events-none absolute h-10 w-10 border-sky-400/40'
+/* Premium animated SVG pill button — border draws itself on hover. */
+function PillCTA() {
+  const onClick = () => {
+    const el = document.getElementById('sectors')
+    if (!el) return
+    const lenis = (window as any).__lenis
+    if (lenis) lenis.scrollTo(el)
+    else el.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group relative flex h-[58px] w-[228px] shrink-0 items-center justify-center overflow-hidden rounded-full"
+      aria-label="Explore equipment"
+    >
+      {/* Resting border */}
+      <span className="absolute inset-0 rounded-full border border-white/20 transition-colors duration-500 group-hover:border-white/5" />
+      {/* Yellow border that draws around the pill */}
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 228 58" fill="none" aria-hidden>
+        <rect
+          x="1"
+          y="1"
+          width="226"
+          height="56"
+          rx="28"
+          pathLength={100}
+          strokeWidth="2"
+          className="stroke-accent-400 [stroke-dasharray:100] [stroke-dashoffset:100] transition-[stroke-dashoffset] duration-700 ease-power group-hover:[stroke-dashoffset:0]"
+        />
+      </svg>
+      {/* Soft fill on hover */}
+      <span className="absolute inset-0 rounded-full bg-accent-400/0 transition-colors duration-500 group-hover:bg-accent-400/10" />
+
+      <span className="relative flex items-center gap-3">
+        <span className="font-display text-base font-bold uppercase tracking-[0.2em] text-white transition-colors duration-300 group-hover:text-accent-300">
+          Explore Equipment
+        </span>
+        <span className="relative grid h-7 w-7 place-items-center overflow-hidden rounded-full bg-accent-400 text-ink-950">
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-power group-hover:-translate-y-6 group-hover:translate-x-6" />
+          <ArrowUpRight className="absolute h-4 w-4 -translate-x-6 translate-y-6 transition-transform duration-500 ease-power group-hover:translate-x-0 group-hover:translate-y-0" />
+        </span>
+      </span>
+    </button>
+  )
+}
+
+function ScrollCue() {
+  return (
+    <div className="hidden items-center gap-3 xl:flex" aria-hidden>
+      <span className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-ink-300/60">
+        Scroll
+      </span>
+      <span className="relative h-8 w-px overflow-hidden bg-white/15">
+        <span className="absolute inset-x-0 top-0 h-3 animate-[scroll-cue_1.8s_ease-in-out_infinite] bg-accent-400" />
+      </span>
+    </div>
+  )
+}
+
+function CornerBrackets() {
+  const base = 'pointer-events-none absolute z-10 hidden h-9 w-9 border-accent-400/30 sm:block'
   return (
     <>
-      <div className={`${base} left-6 top-24 border-l border-t`} />
-      <div className={`${base} right-6 top-24 border-r border-t`} />
-      <div className={`${base} bottom-6 left-6 border-b border-l`} />
-      <div className={`${base} bottom-6 right-6 border-b border-r`} />
+      <div className={`${base} left-5 top-24 border-l border-t`} />
+      <div className={`${base} right-5 top-24 border-r border-t`} />
     </>
   )
 }

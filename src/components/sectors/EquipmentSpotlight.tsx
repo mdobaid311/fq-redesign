@@ -110,7 +110,7 @@ export function EquipmentSpotlight({ sector }: { sector: Sector }) {
           {/* Header */}
           <div className="spt-header text-center">
             <span className="eyebrow justify-center">
-              <span className="h-px w-8 bg-sky-400/70" />
+              <span className="h-px w-8 bg-accent-400/70" />
               Equipment spotlight · {s.oem}
             </span>
             <h2 className="display-title mt-4 text-3xl text-white sm:text-4xl lg:text-5xl">

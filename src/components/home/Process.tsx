@@ -1,7 +1,7 @@
 import { process } from '@/data/content'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { RevealGroup, revealItem } from '@/components/ui/Reveal'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 
 export function Process() {
   return (
@@ -16,7 +16,7 @@ export function Process() {
                 <>
                   From spec to
                   <br />
-                  <span className="text-gradient-sky">lifecycle support.</span>
+                  <span className="text-gradient-accent">lifecycle support.</span>
                 </>
               }
               intro="A partnership model that keeps your equipment — and your operation — performing for the long haul."
@@ -30,7 +30,7 @@ export function Process() {
                 variants={revealItem}
                 className="group relative bg-ink-900 p-8 transition-colors duration-500 hover:bg-ink-800"
               >
-                <span className="font-display text-5xl font-bold text-white/10 transition-colors duration-500 group-hover:text-sky-400/30">
+                <span className="font-display text-5xl font-bold text-white/10 transition-colors duration-500 group-hover:text-accent-400/30">
                   {p.step}
                 </span>
                 <h3 className="mt-4 font-display text-xl font-semibold text-white">

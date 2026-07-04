@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { motion, useMotionValue, useSpring } from 'motion/react'
 
 /** Desktop-only blended cursor that grows over interactive elements. */
 export function Cursor() {
@@ -45,11 +45,11 @@ export function Cursor() {
       animate={{ opacity: hidden ? 0 : 1 }}
     >
       <motion.div
-        className="-translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-400/80 mix-blend-difference"
+        className="-translate-x-1/2 -translate-y-1/2 rounded-full border border-accent-400/80 mix-blend-difference"
         animate={{
           width: active ? 56 : 20,
           height: active ? 56 : 20,
-          backgroundColor: active ? 'rgba(39,170,225,0.15)' : 'rgba(39,170,225,0)',
+          backgroundColor: active ? 'rgba(255,196,0,0.15)' : 'rgba(255,196,0,0)',
         }}
         transition={{ type: 'spring', stiffness: 300, damping: 25 }}
       />

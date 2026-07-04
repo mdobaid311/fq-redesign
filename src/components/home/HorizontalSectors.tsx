@@ -59,13 +59,13 @@ export function HorizontalSectors() {
   }, [])
 
   return (
-    <section ref={section} className="relative bg-ink-950">
+    <section ref={section} id="sectors" className="relative bg-ink-950">
       <div ref={pinWrap} className="relative lg:h-[100svh] lg:overflow-hidden">
         {/* Header */}
         <div className="container-fq relative z-20 pt-20 lg:absolute lg:inset-x-0 lg:top-10 lg:pt-0">
           <div className="flex items-center justify-between">
             <span className="eyebrow">
-              <span className="h-px w-8 bg-sky-400/70" />
+              <span className="h-px w-8 bg-accent-400/70" />
               What we do · 3 sectors
             </span>
             <span className="hidden font-mono text-xs uppercase tracking-[0.3em] text-ink-300/60 lg:block">
@@ -139,7 +139,7 @@ export function HorizontalSectors() {
                     <span
                       key={x.slug}
                       className={`font-mono text-xs uppercase tracking-widest transition-colors ${
-                        xi === i ? 'text-sky-300' : 'text-ink-300/40'
+                        xi === i ? 'text-accent-300' : 'text-ink-300/40'
                       }`}
                     >
                       {x.name}
@@ -153,7 +153,7 @@ export function HorizontalSectors() {
 
         {/* Progress */}
         <div className="absolute bottom-8 left-1/2 z-20 hidden h-px w-64 -translate-x-1/2 overflow-hidden bg-white/15 lg:block">
-          <div ref={progressRef} className="h-full origin-left bg-gradient-to-r from-sky-400 to-signal-400" style={{ transform: 'scaleX(0)' }} />
+          <div ref={progressRef} className="h-full origin-left bg-gradient-to-r from-accent-400 to-signal-400" style={{ transform: 'scaleX(0)' }} />
         </div>
       </div>
     </section>

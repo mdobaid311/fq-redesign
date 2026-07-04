@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { ArrowUpRight, Plane, Train, Ship } from 'lucide-react'
 import { sectors } from '@/data/sectors'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -21,7 +21,7 @@ export function SectorShowcase() {
               <>
                 Three sectors.
                 <br />
-                One standard of <span className="text-gradient-sky">reliability.</span>
+                One standard of <span className="text-gradient-accent">reliability.</span>
               </>
             }
           />
@@ -137,7 +137,7 @@ export function SectorShowcase() {
                   </div>
                   <span className="eyebrow">{s.eyebrow}</span>
                   <h3 className="mt-1 font-display text-2xl font-bold text-white">{s.name}</h3>
-                  <span className="mt-2 inline-flex items-center gap-1 text-sm text-sky-300">
+                  <span className="mt-2 inline-flex items-center gap-1 text-sm text-accent-300">
                     Explore <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>

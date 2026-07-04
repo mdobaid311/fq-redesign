@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Compass, Target } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { PageHero } from '@/components/layout/PageHero'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { CTASection } from '@/components/ui/CTASection'
@@ -46,7 +46,7 @@ export default function About() {
           <>
             Reliable equipment.
             <br />
-            <span className="text-gradient-sky">Proven performance.</span>
+            <span className="text-gradient-accent">Proven performance.</span>
           </>
         }
         intro="For over 20 years, Freightquip has been a trusted supplier of specialist freight-handling equipment for the aviation, rail and port sectors across Australia and New Zealand — working closely with global OEMs to deliver systems that meet local compliance and operational demands."
@@ -90,9 +90,9 @@ export default function About() {
                 <div className="relative h-full border-t border-white/15 pt-6">
                   <span
                     className="absolute -top-2 left-0 h-3 w-3 rounded-full"
-                    style={{ backgroundColor: '#27aae1' }}
+                    style={{ backgroundColor: '#ffc400' }}
                   />
-                  <span className="font-display text-2xl font-bold text-sky-300">{t.year}</span>
+                  <span className="font-display text-2xl font-bold text-accent-300">{t.year}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-white">
                     {t.title}
                   </h3>
@@ -139,7 +139,7 @@ export default function About() {
           ].map((v) => (
             <Reveal key={v.label}>
               <div className="card-glass h-full p-10">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-accent-400/30 bg-accent-400/10 text-accent-300">
                   <v.icon className="h-7 w-7" />
                 </div>
                 <h3 className="mt-6 font-display text-2xl font-bold text-white">{v.label}</h3>
@@ -192,7 +192,7 @@ export default function About() {
             eyebrow="Our business units"
             title={
               <>
-                Specialist units, <span className="text-gradient-sky">broader capability.</span>
+                Specialist units, <span className="text-gradient-accent">broader capability.</span>
               </>
             }
             intro="Freightquip proudly operates two specialist business units, each focused on delivering tailored solutions for evolving industry needs."
@@ -207,7 +207,7 @@ export default function About() {
                   <p className="mt-6 flex-1 leading-relaxed text-ink-200/80">{s.blurb}</p>
                   <Link
                     to="/contact"
-                    className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-sky-300"
+                    className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-accent-300"
                   >
                     Learn more <ArrowUpRight className="h-4 w-4" />
                   </Link>
@@ -250,7 +250,7 @@ function TeamCard({
       </div>
       <div className="p-5">
         <h4 className="font-display text-base font-semibold text-white">{name}</h4>
-        <p className="mt-1 text-sm text-sky-300/80">{role}</p>
+        <p className="mt-1 text-sm text-accent-300/80">{role}</p>
       </div>
     </motion.div>
   )

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap');
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
@@ -46,7 +47,7 @@ body {
 }
 
 ::selection {
-  background: theme('colors.sky.400');
+  background: theme('colors.accent.400');
   color: theme('colors.ink.950');
 }
 
@@ -62,7 +63,7 @@ body {
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: theme('colors.sky.600');
+  background: theme('colors.accent.600');
 }
 
 @layer components {
@@ -74,20 +75,20 @@ body {
     @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-500 ease-power overflow-hidden;
   }
   .btn-primary {
-    @apply btn bg-sky-400 text-ink-950 hover:bg-sky-300 hover:-translate-y-0.5 shadow-[0_10px_40px_-12px_rgba(39,170,225,0.6)];
+    @apply btn bg-accent-400 text-ink-950 hover:bg-accent-300 hover:-translate-y-0.5 shadow-[0_10px_40px_-12px_rgba(255,196,0,0.5)];
   }
   .btn-ember {
     @apply btn bg-ember-500 text-white hover:bg-ember-400 hover:-translate-y-0.5 shadow-[0_10px_40px_-12px_rgba(243,112,33,0.6)];
   }
   .btn-ghost {
-    @apply btn border border-white/20 text-white hover:border-sky-400 hover:text-sky-300 backdrop-blur-sm;
+    @apply btn border border-white/20 text-white hover:border-accent-400 hover:text-accent-300 backdrop-blur-sm;
   }
   .btn-light {
     @apply btn bg-white text-ink-900 hover:bg-haze hover:-translate-y-0.5;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.28em] text-sky-300;
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.28em] text-accent-300;
   }
 
   .display-title {
@@ -107,8 +108,12 @@ body {
   .text-balance {
     text-wrap: balance;
   }
-  .text-gradient-sky {
-    @apply bg-gradient-to-r from-sky-200 via-sky-400 to-signal-400 bg-clip-text text-transparent;
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-accent-200 via-accent-400 to-ember-500 bg-clip-text text-transparent;
+  }
+  .text-stroke-white {
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+    color: transparent;
   }
   .mask-fade-x {
     -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
@@ -128,11 +133,11 @@ body {
 }
 
 @layer utilities {
-  .glow-sky {
-    text-shadow: 0 0 40px rgba(39, 170, 225, 0.45), 0 0 12px rgba(39, 170, 225, 0.3);
+  .glow-accent {
+    text-shadow: 0 0 44px rgba(255, 196, 0, 0.4), 0 0 14px rgba(255, 196, 0, 0.25);
   }
   .drop-glow {
-    filter: drop-shadow(0 0 30px rgba(39, 170, 225, 0.35));
+    filter: drop-shadow(0 0 30px rgba(255, 196, 0, 0.3));
   }
   .clip-hidden {
     clip-path: inset(0 0 100% 0);
@@ -145,12 +150,33 @@ body {
   }
   .aurora {
     background:
-      radial-gradient(40% 50% at 20% 30%, rgba(39, 170, 225, 0.25), transparent 60%),
-      radial-gradient(35% 45% at 80% 20%, rgba(57, 181, 74, 0.18), transparent 60%),
-      radial-gradient(45% 55% at 60% 80%, rgba(20, 144, 199, 0.22), transparent 60%),
-      radial-gradient(40% 40% at 10% 90%, rgba(243, 112, 33, 0.12), transparent 60%);
+      radial-gradient(40% 50% at 20% 30%, rgba(255, 196, 0, 0.13), transparent 60%),
+      radial-gradient(35% 45% at 80% 20%, rgba(31, 85, 120, 0.32), transparent 60%),
+      radial-gradient(45% 55% at 60% 80%, rgba(255, 170, 0, 0.09), transparent 60%),
+      radial-gradient(40% 40% at 10% 90%, rgba(57, 181, 74, 0.07), transparent 60%);
     filter: blur(30px);
     animation: aurora 18s ease-in-out infinite alternate;
+  }
+}
+
+/* Live dash-flow along hero network routes */
+.route-flow {
+  stroke-dasharray: 4 9;
+  animation: route-flow 1.4s linear infinite;
+}
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -13;
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-120%);
+  }
+  60%,
+  100% {
+    transform: translateY(400%);
   }
 }
 

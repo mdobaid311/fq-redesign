@@ -9,7 +9,7 @@ export function PageHero({
   title,
   intro,
   image,
-  accent = '#27aae1',
+  accent = '#ffc400',
   tags,
   children,
 }: {
@@ -84,11 +84,11 @@ export function PageHero({
             Home
           </Link>
           <span>/</span>
-          <span className="text-sky-300">{eyebrow}</span>
+          <span className="text-accent-300">{eyebrow}</span>
         </nav>
 
         <span className="ph-anim eyebrow">
-          <span className="h-px w-8 bg-sky-400/70" />
+          <span className="h-px w-8 bg-accent-400/70" />
           {eyebrow}
         </span>
 

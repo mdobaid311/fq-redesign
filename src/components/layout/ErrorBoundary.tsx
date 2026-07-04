@@ -20,7 +20,7 @@ export class ErrorBoundary extends Component<
       const isDev = import.meta.env.DEV
       return (
         <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-ink-950 px-6 text-center">
-          <p className="font-display text-6xl font-bold text-gradient-sky">Oops.</p>
+          <p className="font-display text-6xl font-bold text-gradient-accent">Oops.</p>
           <h1 className="font-display text-2xl font-semibold text-white">
             Something went off the rails.
           </h1>

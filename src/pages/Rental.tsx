@@ -1,5 +1,5 @@
 import { ArrowUpRight, Recycle, Wallet, CalendarClock, BadgeCheck } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { PageHero } from '@/components/layout/PageHero'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { CTASection } from '@/components/ui/CTASection'
@@ -19,7 +19,7 @@ export default function Rental() {
         eyebrow="Rental & Used"
         title={
           <>
-            Rental &amp; used equipment <span className="text-gradient-sky">solutions.</span>
+            Rental &amp; used equipment <span className="text-gradient-accent">solutions.</span>
           </>
         }
         intro="Flexible access to the equipment you need, when you need it. Freightquip is expanding its rental and certified pre-owned range across Air, Rail and Port."
@@ -37,7 +37,7 @@ export default function Rental() {
           <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {options.map((o) => (
               <motion.div key={o.title} variants={revealItem} className="card-glass p-8">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-accent-400/30 bg-accent-400/10 text-accent-300">
                   <o.icon className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-white">{o.title}</h3>
@@ -56,8 +56,8 @@ export default function Rental() {
             <div className="relative mx-auto max-w-2xl">
               <span className="eyebrow justify-center">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-400" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-400" />
                 </span>
                 Expanding soon
               </span>
