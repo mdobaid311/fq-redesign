@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
 import { ArrowUpRight, Container, Plane, TrainFront, type LucideIcon } from 'lucide-react'
-import { cn, prefersReducedMotion } from '@/lib/utils'
+import { cn, isCoarsePointer, prefersReducedMotion } from '@/lib/utils'
 
 const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -47,6 +47,9 @@ const SECTOR_CARDS: { label: string; caption: string; Icon: LucideIcon; to: stri
 export function Hero() {
   const root = useRef<HTMLElement>(null)
   const [reduce] = useState(() => prefersReducedMotion())
+  // Touch devices keep the one-shot entrance animations but skip the
+  // continuous effects (ken-burns, scroll parallax) that cost frames.
+  const [lite] = useState(() => isCoarsePointer())
   const [videoReady, setVideoReady] = useState(false)
   const [videoPlaying, setVideoPlaying] = useState(false)
   const [videoFailed, setVideoFailed] = useState(false)
@@ -84,7 +87,7 @@ export function Hero() {
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink-950"
     >
       {/* ————— Background: industrial video + engineered fallback ————— */}
-      <motion.div className="absolute inset-0 z-0" style={reduce ? undefined : { y: bgY }}>
+      <motion.div className="absolute inset-0 z-0" style={reduce || lite ? undefined : { y: bgY }}>
         {/* Cinematic still fallback (also the frame under the video while it buffers) */}
         <motion.img
           src="/images/Air-Equipment-Background-Image.png"
@@ -92,7 +95,7 @@ export function Hero() {
           aria-hidden
           className="absolute inset-0 h-full w-full object-cover opacity-40 [filter:saturate(0.35)_contrast(1.08)]"
           initial={{ scale: 1.06 }}
-          animate={reduce ? { scale: 1.06 } : { scale: [1.06, 1.14] }}
+          animate={reduce || lite ? { scale: 1.06 } : { scale: [1.06, 1.14] }}
           transition={{ duration: 22, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }}
         />
 
@@ -125,8 +128,12 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-950/30 to-ink-950/60" />
         <div className="grid-lines absolute inset-0 opacity-40" />
         <div className="noise absolute inset-0 opacity-[0.05]" />
-        {/* Yellow work-light behind the headline */}
-        <div className="absolute -left-40 bottom-0 h-[34rem] w-[34rem] rounded-full bg-accent-400/[0.07] blur-[120px]" />
+        {/* Yellow work-light behind the headline — a radial gradient costs
+            nothing, unlike a 120px filter blur */}
+        <div
+          className="absolute -left-40 bottom-0 h-[34rem] w-[34rem]"
+          style={{ background: 'radial-gradient(circle, rgba(255,196,0,0.09), transparent 65%)' }}
+        />
       </motion.div>
 
       {/* ————— Foreground content — gated on video readiness ————— */}
@@ -144,7 +151,7 @@ export function Hero() {
 
             <motion.div
               className="container-fq flex flex-1 flex-col justify-center pb-10 pt-28 lg:pt-32"
-              style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
+              style={reduce || lite ? undefined : { y: contentY, opacity: contentOpacity }}
             >
               <div className="grid flex-1 items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-8">
                 {/* ——— Left: messaging ——— */}
@@ -208,7 +215,7 @@ export function Hero() {
                         transition={{ duration: D(0.9), ease: EXPO_OUT, delay: D(1.05 + i * 0.1) }}
                       >
                         <Link to={to} className="group flex items-center gap-3">
-                          <span className="relative grid h-[52px] w-[52px] place-items-center rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-sm transition-all duration-500 ease-power group-hover:-translate-y-0.5 group-hover:border-accent-400/70 group-hover:bg-accent-400/10 group-hover:shadow-[0_0_32px_-6px_rgba(255,196,0,0.45)]">
+                          <span className="relative grid h-[52px] w-[52px] place-items-center rounded-full border border-white/15 bg-white/[0.05] transition-all duration-500 ease-power group-hover:-translate-y-0.5 group-hover:border-accent-400/70 group-hover:bg-accent-400/10 group-hover:shadow-[0_0_32px_-6px_rgba(255,196,0,0.45)] md:backdrop-blur-sm">
                             <Icon className="h-5 w-5 text-ink-100/80 transition-colors duration-500 group-hover:text-accent-300" />
                           </span>
                           <span>
@@ -248,7 +255,7 @@ export function Hero() {
 
             {/* ——— Bottom strip: positioning stat + CTA ——— */}
             <motion.div
-              className="relative border-t border-white/10 bg-ink-950/40 backdrop-blur-md"
+              className="relative border-t border-white/10 bg-ink-950/70 md:bg-ink-950/40 md:backdrop-blur-md"
               initial={{ opacity: 0, y: 36 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: D(1), ease: EXPO_OUT, delay: D(1.2) }}

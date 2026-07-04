@@ -202,7 +202,7 @@ export default function About() {
               <Reveal key={s.name}>
                 <div className="card-glass flex h-full flex-col p-10">
                   <div className="flex h-16 items-center">
-                    <img src={s.logo} alt={s.name} className="max-h-12 w-auto max-w-[12rem] object-contain brightness-0 invert" />
+                    <img src={s.logo} alt={s.name} loading="lazy" decoding="async" className="max-h-12 w-auto max-w-[12rem] object-contain brightness-0 invert" />
                   </div>
                   <p className="mt-6 flex-1 leading-relaxed text-ink-200/80">{s.blurb}</p>
                   <Link

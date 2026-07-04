@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap');
+/* Barlow Condensed is loaded via <link> in index.html so it downloads in
+   parallel with the CSS instead of chaining a serial @import request. */
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
@@ -96,7 +97,8 @@ body {
   }
 
   .card-glass {
-    @apply relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl;
+    /* backdrop-filter is very expensive on mobile GPUs — desktop only */
+    @apply relative rounded-3xl border border-white/10 bg-white/[0.03] md:backdrop-blur-xl;
   }
 
   .link-underline {
@@ -149,13 +151,15 @@ body {
     backface-visibility: hidden;
   }
   .aurora {
+    /* No filter: blur() here — the radial gradients are already soft, and a
+       fullscreen animated blur forces constant re-rasterisation on mobile. */
     background:
-      radial-gradient(40% 50% at 20% 30%, rgba(255, 196, 0, 0.13), transparent 60%),
-      radial-gradient(35% 45% at 80% 20%, rgba(31, 85, 120, 0.32), transparent 60%),
-      radial-gradient(45% 55% at 60% 80%, rgba(255, 170, 0, 0.09), transparent 60%),
-      radial-gradient(40% 40% at 10% 90%, rgba(57, 181, 74, 0.07), transparent 60%);
-    filter: blur(30px);
+      radial-gradient(40% 50% at 20% 30%, rgba(255, 196, 0, 0.13), transparent 70%),
+      radial-gradient(35% 45% at 80% 20%, rgba(31, 85, 120, 0.32), transparent 70%),
+      radial-gradient(45% 55% at 60% 80%, rgba(255, 170, 0, 0.09), transparent 70%),
+      radial-gradient(40% 40% at 10% 90%, rgba(57, 181, 74, 0.07), transparent 70%);
     animation: aurora 18s ease-in-out infinite alternate;
+    will-change: transform;
   }
 }
 
@@ -201,6 +205,17 @@ body {
 .split-word {
   display: inline-block;
   will-change: transform, opacity;
+}
+
+/* Cheaper decorative glows on phones — blur cost scales with radius × area.
+   These elements only ever use blur, so overriding filter directly is safe. */
+@media (max-width: 767px) {
+  .blur-3xl {
+    filter: blur(28px);
+  }
+  .blur-2xl {
+    filter: blur(16px);
+  }
 }
 
 /* Respect reduced motion */

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Navbar } from './Navbar'
 import { Footer } from './Footer'
@@ -44,7 +44,11 @@ export function Layout() {
       <Navbar />
       <main>
         <ErrorBoundary>
-          <Outlet />
+          {/* Lazy route chunks resolve under the RouteTransition curtain;
+              the dark fallback prevents any white flash on slow networks. */}
+          <Suspense fallback={<div className="min-h-screen bg-ink-950" />}>
+            <Outlet />
+          </Suspense>
         </ErrorBoundary>
       </main>
       <Footer />

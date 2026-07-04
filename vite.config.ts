@@ -13,9 +13,8 @@ export default defineConfig({
     dedupe: ['gsap'],
   },
   optimizeDeps: {
-    // Pre-bundle EVERY heavy dep up front (including the lazy-loaded three /
-    // fiber used by the WebGL hero). If we let Vite discover three on-demand
-    // when the lazy chunk loads, it re-optimizes and bumps the dep browserHash,
+    // Pre-bundle EVERY heavy dep up front. If Vite discovers a dep on-demand
+    // when a lazy chunk loads, it re-optimizes and bumps the dep browserHash,
     // which then mixes old/new gsap chunks on the next reload -> the dev-only
     // "reading 'bind'" ScrollTrigger error. A complete include list prevents
     // any on-demand re-optimization. Delete node_modules/.vite after upgrades.
@@ -30,8 +29,6 @@ export default defineConfig({
       'gsap',
       'gsap/ScrollTrigger',
       'gsap/SplitText',
-      'three',
-      '@react-three/fiber',
     ],
   },
   server: {
@@ -39,8 +36,6 @@ export default defineConfig({
     host: true,
   },
   build: {
-    // The Three.js hero is lazy-loaded on the home page only, so a larger
-    // isolated chunk is expected and acceptable.
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {

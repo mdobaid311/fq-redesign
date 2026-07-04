@@ -40,7 +40,7 @@ export function Navbar() {
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-power',
           scrolled
-            ? 'border-b border-white/10 bg-ink-950/85 py-3 backdrop-blur-xl'
+            ? 'border-b border-white/10 bg-ink-950/95 py-3 md:bg-ink-950/85 md:backdrop-blur-xl'
             : 'border-b border-transparent py-5',
         )}
         onMouseLeave={() => setHovered(null)}
@@ -180,7 +180,10 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           <div className="pointer-events-none absolute inset-0">
             <div className="grid-lines absolute inset-0 opacity-50" />
             <div className="noise absolute inset-0 opacity-[0.05]" />
-            <div className="absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-accent-400/[0.06] blur-[110px]" />
+            <div
+              className="absolute -right-32 top-1/3 h-96 w-96"
+              style={{ background: 'radial-gradient(circle, rgba(255,196,0,0.07), transparent 65%)' }}
+            />
             <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent" />
           </div>
 

@@ -1,19 +1,22 @@
-import type { ReactNode } from 'react'
+import { Suspense, lazy, type ReactNode } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Layout } from '@/components/layout/Layout'
 import Home from '@/pages/Home'
-import About from '@/pages/About'
-import OEMPartners from '@/pages/OEMPartners'
-import Air from '@/pages/Air'
-import Rail from '@/pages/Rail'
-import Port from '@/pages/Port'
-import Careers from '@/pages/Careers'
-import Contact from '@/pages/Contact'
-import Blog from '@/pages/Blog'
-import SpareParts from '@/pages/SpareParts'
-import Rental from '@/pages/Rental'
-import NotFound from '@/pages/NotFound'
+
+// Route-level code splitting: phones only parse the JS for the page they're
+// on. Home stays eager — it's the landing route and the preloader covers it.
+const About = lazy(() => import('@/pages/About'))
+const OEMPartners = lazy(() => import('@/pages/OEMPartners'))
+const Air = lazy(() => import('@/pages/Air'))
+const Rail = lazy(() => import('@/pages/Rail'))
+const Port = lazy(() => import('@/pages/Port'))
+const Careers = lazy(() => import('@/pages/Careers'))
+const Contact = lazy(() => import('@/pages/Contact'))
+const Blog = lazy(() => import('@/pages/Blog'))
+const SpareParts = lazy(() => import('@/pages/SpareParts'))
+const Rental = lazy(() => import('@/pages/Rental'))
+const NotFound = lazy(() => import('@/pages/NotFound'))
 
 function Page({ children }: { children: ReactNode }) {
   return (

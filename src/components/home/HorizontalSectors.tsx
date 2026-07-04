@@ -84,7 +84,7 @@ export function HorizontalSectors() {
                 className="hsec-panel relative flex min-h-[90vh] w-full items-center overflow-hidden lg:h-[100svh] lg:w-screen"
               >
                 <div className="absolute inset-0 overflow-hidden">
-                  <img src={s.heroImage} alt={s.title} className="hsec-img absolute inset-0 h-full w-[125%] object-cover" />
+                  <img src={s.heroImage} alt={s.title} loading="lazy" decoding="async" className="hsec-img absolute inset-0 h-full w-[125%] object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/50 to-ink-950/30" />
                   <div className="absolute inset-0 bg-gradient-to-r from-ink-950/85 via-ink-950/20 to-transparent" />
                   <div

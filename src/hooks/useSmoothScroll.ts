@@ -1,15 +1,16 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
-import { prefersReducedMotion } from '@/lib/utils'
+import { isCoarsePointer, prefersReducedMotion } from '@/lib/utils'
 
 /**
  * Wires Lenis smooth-scrolling into GSAP's ticker so ScrollTrigger stays
- * perfectly in sync. Disabled automatically for users who prefer reduced motion.
+ * perfectly in sync. Disabled for reduced-motion users and on touch devices —
+ * phones scroll best natively, and skipping Lenis also frees its rAF loop.
  */
 export function useSmoothScroll() {
   useEffect(() => {
-    if (prefersReducedMotion()) return
+    if (prefersReducedMotion() || isCoarsePointer()) return
 
     const lenis = new Lenis({
       duration: 1.1,

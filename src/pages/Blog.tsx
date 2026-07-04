@@ -59,6 +59,8 @@ export default function Blog() {
               <img
                 src={feature.image}
                 alt={feature.title}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <span className="absolute left-5 top-5 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-medium text-accent-300 backdrop-blur">

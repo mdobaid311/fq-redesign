@@ -33,7 +33,7 @@ export function Preloader() {
           counter,
           {
             v: 100,
-            duration: 1.6,
+            duration: 1.0,
             ease: 'power2.inOut',
             onUpdate: () => {
               if (countRef.current) countRef.current.textContent = String(Math.round(counter.v))
@@ -41,8 +41,8 @@ export function Preloader() {
           },
           '-=0.4',
         )
-        .to('.pre-bar-fill', { scaleX: 1, duration: 1.6, ease: 'power2.inOut' }, '<')
-        .to('.pre-inner', { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in' }, '+=0.15')
+        .to('.pre-bar-fill', { scaleX: 1, duration: 1.0, ease: 'power2.inOut' }, '<')
+        .to('.pre-inner', { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in' }, '+=0.1')
         .to(
           '.pre-panel',
           { scaleY: 0, transformOrigin: 'top', duration: 0.8, stagger: 0.08, ease: 'power4.inOut' },
